@@ -7,10 +7,14 @@ namespace ConferenceAttendees.Mvc
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddOpenApi();
+
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
-
+            
+            app.MapOpenApi();
+            
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {

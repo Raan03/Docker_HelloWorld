@@ -1,0 +1,603 @@
+openapi: 3.1.1
+info:
+  title: ConferenceAttendees.Api | v1
+  version: 1.0.0
+servers:
+  - url: https://localhost:32783/
+paths:
+  /api/Attendees:
+    get:
+      tags:
+        - Attendees
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attendee"
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attendee"
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attendee"
+    post:
+      tags:
+        - Attendees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+  /api/Attendees/{id}:
+    get:
+      tags:
+        - Attendees
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/Attendee"
+    put:
+      tags:
+        - Attendees
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/Attendee"
+        required: true
+      responses:
+        "200":
+          description: OK
+    delete:
+      tags:
+        - Attendees
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/Genders:
+    get:
+      tags:
+        - Genders
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gender"
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gender"
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gender"
+    post:
+      tags:
+        - Genders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Gender"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gender"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/Gender"
+  /api/Genders/{id}:
+    get:
+      tags:
+        - Genders
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Gender"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gender"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/Gender"
+    put:
+      tags:
+        - Genders
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/Gender"
+        required: true
+      responses:
+        "200":
+          description: OK
+    delete:
+      tags:
+        - Genders
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/JobRoles:
+    get:
+      tags:
+        - JobRoles
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobRole"
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobRole"
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobRole"
+    post:
+      tags:
+        - JobRoles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+  /api/JobRoles/{id}:
+    get:
+      tags:
+        - JobRoles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/JobRole"
+    put:
+      tags:
+        - JobRoles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/JobRole"
+        required: true
+      responses:
+        "200":
+          description: OK
+    delete:
+      tags:
+        - JobRoles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/ReferralSources:
+    get:
+      tags:
+        - ReferralSources
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReferralSource"
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReferralSource"
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReferralSource"
+    post:
+      tags:
+        - ReferralSources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+  /api/ReferralSources/{id}:
+    get:
+      tags:
+        - ReferralSources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ReferralSource"
+    put:
+      tags:
+        - ReferralSources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+          text/json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+          application/*+json:
+            schema:
+              $ref: "#/components/schemas/ReferralSource"
+        required: true
+      responses:
+        "200":
+          description: OK
+    delete:
+      tags:
+        - ReferralSources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/Home:
+    get:
+      tags:
+        - Home
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+            application/json:
+              schema:
+                type: string
+            text/json:
+              schema:
+                type: string
+  /WeatherForecast:
+    get:
+      tags:
+        - WeatherForecast
+      operationId: GetWeatherForecast
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeatherForecast"
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeatherForecast"
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeatherForecast"
+components:
+  schemas:
+    Attendee:
+      type: object
+      properties:
+        firstName:
+          maxLength: 50
+          type: string
+        lastName:
+          maxLength: 50
+          type: string
+        emailAddress:
+          maxLength: 150
+          type: string
+        phoneNumber:
+          maxLength: 14
+          type: string
+        companyName:
+          maxLength: 150
+          type: string
+        referralSource:
+          oneOf:
+            - type: "null"
+            - $ref: "#/components/schemas/ReferralSource"
+        referralSourceId:
+          type: string
+          format: uuid
+        jobRole:
+          oneOf:
+            - type: "null"
+            - $ref: "#/components/schemas/JobRole"
+        jobRoleId:
+          type: string
+          format: uuid
+        gender:
+          oneOf:
+            - type: "null"
+            - $ref: "#/components/schemas/Gender"
+        genderId:
+          type: string
+          format: uuid
+        id:
+          type: string
+          format: uuid
+    Gender:
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 0
+          type: string
+        id:
+          type: string
+          format: uuid
+    JobRole:
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 0
+          type: string
+        id:
+          type: string
+          format: uuid
+    ReferralSource:
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 0
+          type: string
+        id:
+          type: string
+          format: uuid
+    WeatherForecast:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        temperatureC:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+            - integer
+            - string
+          format: int32
+        temperatureF:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+            - integer
+            - string
+          format: int32
+        summary:
+          type:
+            - "null"
+            - string
+tags:
+  - name: Attendees
+  - name: Genders
+  - name: JobRoles
+  - name: ReferralSources
+  - name: Home
+  - name: WeatherForecast
