@@ -2,6 +2,7 @@
 using ConferenceAttendees.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using Serilog;
 
 namespace ConferenceAttendees.Api
 {
@@ -15,6 +16,11 @@ namespace ConferenceAttendees.Api
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("ConferenceDbConnection"));
+            });
+
+            builder.Host.UseSerilog((context, config) =>
+            {
+                config.ReadFrom.Configuration(context.Configuration);
             });
 
             builder.Services.AddControllers();
