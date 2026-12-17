@@ -1,0 +1,98 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ConferenceAttendees.Api.Data;
+
+[Route("api/[controller]")]
+[ApiController]
+public class ReferralSourcesController : ControllerBase
+{
+    private readonly ApplicationDbContext _context;
+    public ReferralSourcesController(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
+    // GET: api/ReferralSource
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<ReferralSource>>> GetReferralSource()
+    {
+        return await _context.ReferralSources.ToListAsync();
+    }
+
+    // GET: api/ReferralSource/5
+    [HttpGet("{id}")]
+    public async Task<ActionResult<ReferralSource>> GetReferralSource(System.Guid id)
+    {
+        var referralsource = await _context.ReferralSources.FindAsync(id);
+
+        if (referralsource == null)
+        {
+            return NotFound();
+        }
+
+        return referralsource;
+    }
+
+    // PUT: api/ReferralSource/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutReferralSource(System.Guid? id, ReferralSource referralsource)
+    {
+        if (id != referralsource.Id)
+        {
+            return BadRequest();
+        }
+
+        _context.Entry(referralsource).State = EntityState.Modified;
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!ReferralSourceExists(id))
+            {
+                return NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        return NoContent();
+    }
+
+    // POST: api/ReferralSource
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<ReferralSource>> PostReferralSource(ReferralSource referralsource)
+    {
+        _context.ReferralSources.Add(referralsource);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction("GetReferralSource", new { id = referralsource.Id }, referralsource);
+    }
+
+    // DELETE: api/ReferralSource/5
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteReferralSource(System.Guid? id)
+    {
+        var referralsource = await _context.ReferralSources.FindAsync(id);
+        if (referralsource == null)
+        {
+            return NotFound();
+        }
+
+        _context.ReferralSources.Remove(referralsource);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private bool ReferralSourceExists(System.Guid? id)
+    {
+        return _context.ReferralSources.Any(e => e.Id == id);
+    }
+}
