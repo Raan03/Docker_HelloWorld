@@ -1,3 +1,8 @@
+using ConferenceAttendees.Mvc.Services.Base;
+using Microsoft.Kiota.Abstractions.Authentication;
+using Microsoft.Kiota.Http.HttpClientLibrary;
+using System.Net;
+
 namespace ConferenceAttendees.Mvc
 {
     public class Program
@@ -8,6 +13,19 @@ namespace ConferenceAttendees.Mvc
 
             // Add services to the container.
             builder.Services.AddOpenApi();
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls13 | SecurityProtocolType.Tls;
+
+            builder.Services.AddScoped<IServiceClient, ServiceClient>(service =>
+            {
+                var config = service.GetRequiredService<IConfiguration>();
+                var authProvider = new AnonymousAuthenticationProvider();
+                var adapter = new HttpClientRequestAdapter(authProvider)
+                {
+                    BaseUrl = config.GetConnectionString("Api")
+                };
+
+                return new ServiceClient(adapter);
+            });
 
             builder.Services.AddControllersWithViews();
 
