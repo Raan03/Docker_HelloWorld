@@ -10,6 +10,7 @@ namespace ConferenceAttendees.Api.Controllers
         private readonly IConfiguration _configuration = configuration;
 
         [HttpGet]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         public async Task<string> Get()
         {
             return _configuration["EnvironmentValue"];

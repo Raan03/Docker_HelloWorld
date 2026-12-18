@@ -14,6 +14,7 @@ public class ReferralSourcesController : ControllerBase
 
     // GET: api/ReferralSource
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<ReferralSource>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<ReferralSource>>> GetReferralSource()
     {
         return await _context.ReferralSources.ToListAsync();
@@ -21,6 +22,7 @@ public class ReferralSourcesController : ControllerBase
 
     // GET: api/ReferralSource/5
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ReferralSource), StatusCodes.Status200OK)]
     public async Task<ActionResult<ReferralSource>> GetReferralSource(System.Guid id)
     {
         var referralsource = await _context.ReferralSources.FindAsync(id);
@@ -36,6 +38,7 @@ public class ReferralSourcesController : ControllerBase
     // PUT: api/ReferralSource/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> PutReferralSource(System.Guid? id, ReferralSource referralsource)
     {
         if (id != referralsource.Id)
@@ -67,6 +70,7 @@ public class ReferralSourcesController : ControllerBase
     // POST: api/ReferralSource
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [ProducesResponseType(typeof(ReferralSource), StatusCodes.Status201Created)]
     public async Task<ActionResult<ReferralSource>> PostReferralSource(ReferralSource referralsource)
     {
         _context.ReferralSources.Add(referralsource);
@@ -77,6 +81,7 @@ public class ReferralSourcesController : ControllerBase
 
     // DELETE: api/ReferralSource/5
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteReferralSource(System.Guid? id)
     {
         var referralsource = await _context.ReferralSources.FindAsync(id);

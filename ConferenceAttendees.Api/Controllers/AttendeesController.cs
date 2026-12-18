@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ConferenceAttendees.Api.Data;
+using System.Net;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -14,13 +15,18 @@ public class AttendeesController : ControllerBase
 
     // GET: api/Attendee
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<Attendee>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<Attendee>>> GetAttendee()
     {
-        return await _context.Attendees.ToListAsync();
+        return await _context.Attendees
+            .Include(d => d.Gender)
+            .ToListAsync();
     }
 
     // GET: api/Attendee/5
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(Attendee), StatusCodes.Status200OK)]
+
     public async Task<ActionResult<Attendee>> GetAttendee(System.Guid id)
     {
         var attendee = await _context.Attendees.FindAsync(id);
@@ -36,6 +42,7 @@ public class AttendeesController : ControllerBase
     // PUT: api/Attendee/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> PutAttendee(System.Guid? id, Attendee attendee)
     {
         if (id != attendee.Id)
@@ -67,6 +74,7 @@ public class AttendeesController : ControllerBase
     // POST: api/Attendee
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [ProducesResponseType(typeof(Attendee), StatusCodes.Status201Created)]
     public async Task<ActionResult<Attendee>> PostAttendee(Attendee attendee)
     {
         _context.Attendees.Add(attendee);
@@ -77,6 +85,7 @@ public class AttendeesController : ControllerBase
 
     // DELETE: api/Attendee/5
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteAttendee(System.Guid? id)
     {
         var attendee = await _context.Attendees.FindAsync(id);

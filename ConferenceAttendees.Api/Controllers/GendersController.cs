@@ -14,6 +14,7 @@ public class GendersController : ControllerBase
 
     // GET: api/Gender
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<Gender>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<Gender>>> GetGender()
     {
         return await _context.Genders.ToListAsync();
@@ -21,6 +22,7 @@ public class GendersController : ControllerBase
 
     // GET: api/Gender/5
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(Gender), StatusCodes.Status200OK)]
     public async Task<ActionResult<Gender>> GetGender(System.Guid id)
     {
         var gender = await _context.Genders.FindAsync(id);
@@ -36,6 +38,7 @@ public class GendersController : ControllerBase
     // PUT: api/Gender/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> PutGender(System.Guid? id, Gender gender)
     {
         if (id != gender.Id)
@@ -67,6 +70,7 @@ public class GendersController : ControllerBase
     // POST: api/Gender
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [ProducesResponseType(typeof(Gender), StatusCodes.Status201Created)]
     public async Task<ActionResult<Gender>> PostGender(Gender gender)
     {
         _context.Genders.Add(gender);
@@ -77,6 +81,7 @@ public class GendersController : ControllerBase
 
     // DELETE: api/Gender/5
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteGender(System.Guid? id)
     {
         var gender = await _context.Genders.FindAsync(id);

@@ -70,7 +70,7 @@ namespace ConferenceAttendees.Api.Migrations
 
                     b.HasIndex("ReferralSourceId");
 
-                    b.ToTable("Attendees");
+                    b.ToTable("Attendees", (string)null);
                 });
 
             modelBuilder.Entity("ConferenceAttendees.Api.Data.Gender", b =>
@@ -86,7 +86,7 @@ namespace ConferenceAttendees.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Genders");
+                    b.ToTable("Genders", (string)null);
 
                     b.HasData(
                         new
@@ -114,7 +114,7 @@ namespace ConferenceAttendees.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("JobRoles");
+                    b.ToTable("JobRoles", (string)null);
 
                     b.HasData(
                         new
@@ -152,7 +152,7 @@ namespace ConferenceAttendees.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ReferralSources");
+                    b.ToTable("ReferralSources", (string)null);
 
                     b.HasData(
                         new

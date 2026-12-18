@@ -14,6 +14,7 @@ public class JobRolesController : ControllerBase
 
     // GET: api/JobRole
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<JobRole>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<JobRole>>> GetJobRole()
     {
         return await _context.JobRoles.ToListAsync();
@@ -21,6 +22,7 @@ public class JobRolesController : ControllerBase
 
     // GET: api/JobRole/5
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(JobRole), StatusCodes.Status200OK)]
     public async Task<ActionResult<JobRole>> GetJobRole(System.Guid id)
     {
         var jobrole = await _context.JobRoles.FindAsync(id);
@@ -36,6 +38,7 @@ public class JobRolesController : ControllerBase
     // PUT: api/JobRole/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> PutJobRole(System.Guid? id, JobRole jobrole)
     {
         if (id != jobrole.Id)
@@ -67,6 +70,7 @@ public class JobRolesController : ControllerBase
     // POST: api/JobRole
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [ProducesResponseType(typeof(JobRole), StatusCodes.Status201Created)]
     public async Task<ActionResult<JobRole>> PostJobRole(JobRole jobrole)
     {
         _context.JobRoles.Add(jobrole);
@@ -77,6 +81,7 @@ public class JobRolesController : ControllerBase
 
     // DELETE: api/JobRole/5
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteJobRole(System.Guid? id)
     {
         var jobrole = await _context.JobRoles.FindAsync(id);
