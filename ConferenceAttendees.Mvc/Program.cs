@@ -2,6 +2,7 @@ using ConferenceAttendees.Mvc.Services.Base;
 using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Kiota.Http.HttpClientLibrary;
 using System.Net;
+using Serilog;
 
 namespace ConferenceAttendees.Mvc
 {
@@ -13,7 +14,11 @@ namespace ConferenceAttendees.Mvc
 
             // Add services to the container.
             builder.Services.AddOpenApi();
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls13 | SecurityProtocolType.Tls;
+
+            builder.Host.UseSerilog((context, config) =>
+            {
+                config.ReadFrom.Configuration(context.Configuration);
+            });
 
             builder.Services.AddScoped<IServiceClient, ServiceClient>(service =>
             {
