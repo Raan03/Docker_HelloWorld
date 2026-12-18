@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="ConferenceAttendees.Api/ConferenceAttendees.Api.csproj" />
   <Project Path="ConferenceAttendees.Mvc/ConferenceAttendees.Mvc.csproj" Id="1a7ffe51-129f-4032-b81b-33b7819090d4" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

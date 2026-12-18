@@ -1,0 +1,21 @@
+services:
+  conferenceattendees.api:
+    image: ${DOCKER_REGISTRY-}conferenceattendeesapi
+    build:
+      context: .
+      dockerfile: ConferenceAttendees.Api/Dockerfile
+    ports:
+      - "7137:7137"
+    environment:
+      - ASPNETCORE_URLS=http://*:7137
+  conferenceattendees.mvc:
+    image: ${DOCKER_REGISTRY-}conferenceattendeesmvc
+    build:
+      context: .
+      dockerfile: ConferenceAttendees.Mvc/Dockerfile
+    ports:
+      - "7097:7097"
+    environment:
+      - ASPNETCORE_URLS=http://*:7097
+    depends_on:
+      - conferenceattendees.api
