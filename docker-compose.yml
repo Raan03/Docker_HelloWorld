@@ -27,7 +27,7 @@ services:
       - app-network
 
   mssql:
-    image: "mcr.microsoft.com/mssql/server"
+    image: "raan03/conferencedb"
     container_name: "mssql"
     hostname: mssql
     environment: 
