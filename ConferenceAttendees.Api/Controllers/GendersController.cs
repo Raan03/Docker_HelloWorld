@@ -23,6 +23,7 @@ public class GendersController : ControllerBase
     // GET: api/Gender/5
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(Gender), StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
     public async Task<ActionResult<Gender>> GetGender(System.Guid id)
     {
         var gender = await _context.Genders.FindAsync(id);
@@ -39,6 +40,8 @@ public class GendersController : ControllerBase
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> PutGender(System.Guid? id, Gender gender)
     {
         if (id != gender.Id)
@@ -82,6 +85,7 @@ public class GendersController : ControllerBase
     // DELETE: api/Gender/5
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteGender(System.Guid? id)
     {
         var gender = await _context.Genders.FindAsync(id);

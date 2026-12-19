@@ -23,6 +23,7 @@ public class ReferralSourcesController : ControllerBase
     // GET: api/ReferralSource/5
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(ReferralSource), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ReferralSource>> GetReferralSource(System.Guid id)
     {
         var referralsource = await _context.ReferralSources.FindAsync(id);
@@ -39,6 +40,8 @@ public class ReferralSourcesController : ControllerBase
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> PutReferralSource(System.Guid? id, ReferralSource referralsource)
     {
         if (id != referralsource.Id)
@@ -82,6 +85,7 @@ public class ReferralSourcesController : ControllerBase
     // DELETE: api/ReferralSource/5
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteReferralSource(System.Guid? id)
     {
         var referralsource = await _context.ReferralSources.FindAsync(id);

@@ -18,14 +18,13 @@ public class AttendeesController : ControllerBase
     [ProducesResponseType(typeof(IEnumerable<Attendee>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<Attendee>>> GetAttendee()
     {
-        return await _context.Attendees
-            .Include(d => d.Gender)
-            .ToListAsync();
+        return await _context.Attendees.ToListAsync();
     }
 
     // GET: api/Attendee/5
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(Attendee), StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
 
     public async Task<ActionResult<Attendee>> GetAttendee(System.Guid id)
     {
@@ -43,6 +42,8 @@ public class AttendeesController : ControllerBase
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
     public async Task<IActionResult> PutAttendee(System.Guid? id, Attendee attendee)
     {
         if (id != attendee.Id)
@@ -86,6 +87,7 @@ public class AttendeesController : ControllerBase
     // DELETE: api/Attendee/5
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
     public async Task<IActionResult> DeleteAttendee(System.Guid? id)
     {
         var attendee = await _context.Attendees.FindAsync(id);

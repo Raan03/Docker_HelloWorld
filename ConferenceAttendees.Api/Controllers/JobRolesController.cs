@@ -23,6 +23,7 @@ public class JobRolesController : ControllerBase
     // GET: api/JobRole/5
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(JobRole), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<JobRole>> GetJobRole(System.Guid id)
     {
         var jobrole = await _context.JobRoles.FindAsync(id);
@@ -39,6 +40,8 @@ public class JobRolesController : ControllerBase
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> PutJobRole(System.Guid? id, JobRole jobrole)
     {
         if (id != jobrole.Id)
@@ -82,6 +85,7 @@ public class JobRolesController : ControllerBase
     // DELETE: api/JobRole/5
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteJobRole(System.Guid? id)
     {
         var jobrole = await _context.JobRoles.FindAsync(id);

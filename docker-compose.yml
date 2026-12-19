@@ -9,6 +9,8 @@ services:
     environment:
       - ASPNETCORE_URLS=http://*:7137
     depends_on: [mssql, seq_logs]
+    networks:
+      - app-network
 
   conferenceattendees.mvc:
     image: ${DOCKER_REGISTRY-}conferenceattendeesmvc
@@ -21,6 +23,8 @@ services:
       - ASPNETCORE_URLS=http://*:7097
     depends_on:
       - conferenceattendees.api
+    networks:
+      - app-network
 
   mssql:
     image: "mcr.microsoft.com/mssql/server"
@@ -31,7 +35,9 @@ services:
       - ACCEPT_EULA=Y
     restart: unless-stopped
     ports:
-      - "1405:1433"
+      - "1401:1433"
+    networks:
+      - app-network
 
   seq_logs:
     image: datalust/seq
@@ -41,3 +47,24 @@ services:
     environment:
       - ACCEPT_EULA=Y
       - SEQ_PASSWORD=Test123!
+    networks:
+      - app-network
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "44391:443"
+    depends_on:
+      - conferenceattendees.mvc
+    networks:
+      app-network:
+        aliases:
+          - "conferenceattendees.com"
+          - "api.conferenceattendees.com"
+    restart: always
+
+networks:
+  app-network:
+    driver: bridge

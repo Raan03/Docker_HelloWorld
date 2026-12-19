@@ -1,4 +1,17 @@
 <Solution>
+  <Folder Name="/nginx/">
+    <File Path="nginx/api-cert.conf" />
+    <File Path="nginx/api-cert.crt" />
+    <File Path="nginx/api-cert.key" />
+    <File Path="nginx/api-cert.pfx" />
+    <File Path="nginx/Dockerfile" />
+    <File Path="nginx/mvc-cert.conf" />
+    <File Path="nginx/mvc-cert.crt" />
+    <File Path="nginx/mvc-cert.key" />
+    <File Path="nginx/mvc-cert.pfx" />
+    <File Path="nginx/nginx.conf" />
+    <File Path="nginx/readme.md" />
+  </Folder>
   <Project Path="ConferenceAttendees.Api/ConferenceAttendees.Api.csproj" />
   <Project Path="ConferenceAttendees.Mvc/ConferenceAttendees.Mvc.csproj" Id="1a7ffe51-129f-4032-b81b-33b7819090d4" />
   <Project Path="docker-compose.dcproj">

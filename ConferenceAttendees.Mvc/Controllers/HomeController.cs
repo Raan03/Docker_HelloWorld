@@ -4,16 +4,21 @@ using ConferenceAttendees.Mvc.Services.Base.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Diagnostics;
+using System.Net.Security;
+using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 
 namespace ConferenceAttendees.Mvc.Controllers
 {
     public class HomeController : Controller
     {
         private readonly IServiceClient _service;
+        private readonly IConfiguration _configuration;
 
-        public HomeController(IServiceClient service)
+        public HomeController(IServiceClient service, IConfiguration configuration)
         {
             this._service = service;
+            this._configuration = configuration;
         }
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
@@ -47,6 +52,36 @@ namespace ConferenceAttendees.Mvc.Controllers
         public IActionResult Privacy()
         {
             return View();
+        }
+
+        public async Task<IActionResult> Test()
+        {
+            using var client = new HttpClient();
+            var url = _configuration.GetConnectionString("Api");
+            //var cert = await GetCertificateAsync(url);
+            client.BaseAddress = new Uri(url);
+
+            var result = await client.GetAsync("/api/home");
+
+                var content = await result.Content.ReadAsStringAsync();
+                return Content(content);
+
+
+        }
+
+        public async Task<X509Certificate2?> GetCertificateAsync(string hostname, int port = 443)
+        {
+            using var tcpClient = new TcpClient(hostname, port);
+            using var sslStream = new SslStream(tcpClient.GetStream(), true, (sender, cert, chain, error) =>
+            {
+                return true;
+            });
+
+            await sslStream.AuthenticateAsClientAsync(hostname);
+
+            var remoteCert = sslStream.RemoteCertificate;
+
+            return (remoteCert != null ? new X509Certificate2(remoteCert) : null);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

@@ -45,7 +45,7 @@ namespace ConferenceAttendees.Mvc.Services.Base
             ApiClientBuilder.RegisterDefaultDeserializer<FormParseNodeFactory>();
             if (string.IsNullOrEmpty(RequestAdapter.BaseUrl))
             {
-                RequestAdapter.BaseUrl = "https://localhost:32783";
+                RequestAdapter.BaseUrl = "http://localhost:7137";
             }
             PathParameters.TryAdd("baseurl", RequestAdapter.BaseUrl);
         }

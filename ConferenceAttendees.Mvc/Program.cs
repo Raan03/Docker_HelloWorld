@@ -1,8 +1,9 @@
 using ConferenceAttendees.Mvc.Services.Base;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Kiota.Http.HttpClientLibrary;
-using System.Net;
 using Serilog;
+using System.Net;
 
 namespace ConferenceAttendees.Mvc
 {
@@ -47,6 +48,12 @@ namespace ConferenceAttendees.Mvc
             }
 
             app.UseHttpsRedirection();
+
+            app.UseForwardedHeaders(new ForwardedHeadersOptions
+            {
+                ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+            });
+
             app.UseRouting();
 
             app.UseAuthorization();

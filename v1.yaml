@@ -3,7 +3,7 @@ info:
   title: ConferenceAttendees.Api | v1
   version: 1.0.0
 servers:
-  - url: https://localhost:32783/
+  - url: http://localhost:7137/
 paths:
   /api/Attendees:
     get:
@@ -44,8 +44,8 @@ paths:
               $ref: "#/components/schemas/Attendee"
         required: true
       responses:
-        "200":
-          description: OK
+        "201":
+          description: Created
           content:
             text/plain:
               schema:
@@ -80,6 +80,12 @@ paths:
             text/json:
               schema:
                 $ref: "#/components/schemas/Attendee"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     put:
       tags:
         - Attendees
@@ -103,8 +109,20 @@ paths:
               $ref: "#/components/schemas/Attendee"
         required: true
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     delete:
       tags:
         - Attendees
@@ -116,8 +134,14 @@ paths:
             type: string
             format: uuid
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/Genders:
     get:
       tags:
@@ -157,8 +181,8 @@ paths:
               $ref: "#/components/schemas/Gender"
         required: true
       responses:
-        "200":
-          description: OK
+        "201":
+          description: Created
           content:
             text/plain:
               schema:
@@ -193,6 +217,12 @@ paths:
             text/json:
               schema:
                 $ref: "#/components/schemas/Gender"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     put:
       tags:
         - Genders
@@ -216,8 +246,32 @@ paths:
               $ref: "#/components/schemas/Gender"
         required: true
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     delete:
       tags:
         - Genders
@@ -229,8 +283,20 @@ paths:
             type: string
             format: uuid
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/JobRoles:
     get:
       tags:
@@ -270,8 +336,8 @@ paths:
               $ref: "#/components/schemas/JobRole"
         required: true
       responses:
-        "200":
-          description: OK
+        "201":
+          description: Created
           content:
             text/plain:
               schema:
@@ -306,6 +372,18 @@ paths:
             text/json:
               schema:
                 $ref: "#/components/schemas/JobRole"
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     put:
       tags:
         - JobRoles
@@ -329,8 +407,32 @@ paths:
               $ref: "#/components/schemas/JobRole"
         required: true
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     delete:
       tags:
         - JobRoles
@@ -342,8 +444,20 @@ paths:
             type: string
             format: uuid
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/ReferralSources:
     get:
       tags:
@@ -383,8 +497,8 @@ paths:
               $ref: "#/components/schemas/ReferralSource"
         required: true
       responses:
-        "200":
-          description: OK
+        "201":
+          description: Created
           content:
             text/plain:
               schema:
@@ -419,6 +533,18 @@ paths:
             text/json:
               schema:
                 $ref: "#/components/schemas/ReferralSource"
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     put:
       tags:
         - ReferralSources
@@ -442,8 +568,32 @@ paths:
               $ref: "#/components/schemas/ReferralSource"
         required: true
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
     delete:
       tags:
         - ReferralSources
@@ -455,8 +605,20 @@ paths:
             type: string
             format: uuid
       responses:
-        "200":
-          description: OK
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+            text/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/Home:
     get:
       tags:
@@ -562,6 +724,32 @@ components:
         id:
           type: string
           format: uuid
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type:
+            - "null"
+            - string
+        title:
+          type:
+            - "null"
+            - string
+        status:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+            - "null"
+            - integer
+            - string
+          format: int32
+        detail:
+          type:
+            - "null"
+            - string
+        instance:
+          type:
+            - "null"
+            - string
     ReferralSource:
       type: object
       properties:
