@@ -55,7 +55,7 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
     ports:
-      - "44391:443"
+      - "44391:44391"
     depends_on:
       - conferenceattendees.mvc
     networks:
