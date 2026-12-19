@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@{
+    @inject IConfiguration _config
+
+    var environmentValue = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+    var configurationValue = _config["Environment"];
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -42,7 +48,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Conference Attendees Sign up - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - Conference Attendees Sign up - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> Environment Value: @configurationValue - ASPNETCORE_ENVIRONMENT: @environmentValue
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

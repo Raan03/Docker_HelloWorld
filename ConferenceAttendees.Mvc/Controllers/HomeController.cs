@@ -63,10 +63,14 @@ namespace ConferenceAttendees.Mvc.Controllers
 
             var result = await client.GetAsync("/api/home");
 
-                var content = await result.Content.ReadAsStringAsync();
-                return Content(content);
+            var content = await result.Content.ReadAsStringAsync();
 
-
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                content = "OK";
+            }
+            
+            return Content(content);
         }
 
         public async Task<X509Certificate2?> GetCertificateAsync(string hostname, int port = 443)

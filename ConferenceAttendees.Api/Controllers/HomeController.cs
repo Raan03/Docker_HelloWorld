@@ -11,9 +11,14 @@ namespace ConferenceAttendees.Api.Controllers
 
         [HttpGet]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        public async Task<string> Get()
+        public async Task<ActionResult<string>> Get()
         {
-            return _configuration["EnvironmentValue"];
+            var configValue = _configuration["Environment"];
+            var aspnetValue = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+
+            var output = $"Configuration Value: {configValue}, ASPNETCORE_ENVIRONMENT: {aspnetValue}";
+
+            return Ok(output);
         }
     }
 }
