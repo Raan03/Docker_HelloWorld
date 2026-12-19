@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/k8s/">
+    <File Path="k8s/admin-user-cluster-role.yml" />
+    <File Path="k8s/admin-user.yml" />
+  </Folder>
   <Folder Name="/nginx/">
     <File Path="nginx/api-cert.conf" />
     <File Path="nginx/api-cert.crt" />
