@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress  
+  namespace: raan03-cloud
+spec: 
+  ingressClassName: nginx
+  rules:
+  - host: api.conferenceattendees.com
+    http:
+      paths:      
+      - pathType: Prefix
+        path: /
+        backend:
+          service:
+            name: conferenceattendeeapi-svc
+            port: 
+              number: 80  
+  - host: localhost  # Route traffic to localhost  
+    http:  
+      paths:  
+      - path: /v1  
+        pathType: Prefix  
+        backend:  
+          service:  
+            name: app-v1  
+            port:  
+              number: 80  
+      - path: /v2  
+        pathType: Prefix  
+        backend:  
+          service:  
+            name: app-v2  
+            port:  
+              number: 80  

@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: conferenceattendeemvc
+  namespace: raan03-cloud
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: conferenceattendeemvc
+  template:
+    metadata:
+      labels:
+        app: conferenceattendeemvc
+    spec:
+      containers:
+      - name: conferenceattendeemvc
+        image: raan03/conferenceattendee-mvc:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: ASPNETCORE_URLS
+          value: http://*:80
+        - name: BaseApiUrl
+          value: http://conferenceattendeeapi-svc
+        - name: Serilog__WriteTo__1__Args__serverUrl
+          value: http://raan03-sec-svc-internal
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: conferenceattendeemvc-svc
+  namespace: raan03-cloud
+spec:
+  selector:
+    app: conferenceattendeemvc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 32002
+  type: NodePort

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raan03-seq-app
+  namespace: raan03-cloud
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: raan03-seq-app
+  template:
+    metadata:
+      labels:
+        app: raan03-seq-app
+    spec:
+      containers:
+      - name: raan03-seq-app
+        image: datalust/seq:latest
+        ports:
+        - containerPort: 5341
+        - containerPort: 80
+        env:
+         - name: ACCEPT_EULA
+           value: "Y"
+         - name: SEQ_FIRSTRUN_ADMINPASSWORD
+           value: "Test123!"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: raan03-seq-svc-http
+  namespace: raan03-cloud
+spec:
+  selector:
+    app: raan03-seq-app  
+  type: NodePort  
+  ports:
+    - protocol: TCP 
+      port: 80
+      targetPort: 80  
+      nodePort: 31534
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: raan03-seq-svc-internal
+  namespace: raan03-cloud
+spec:
+  clusterIP: None # headless service
+  selector:
+    app: raan03-seq-app
+  ports:
+    - protocol: TCP
+      port: 5341
+      targetPort: 5341
